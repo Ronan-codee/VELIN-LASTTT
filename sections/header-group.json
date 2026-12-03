@@ -18,7 +18,7 @@
           "type": "ai_gen_block_938a584",
           "name": "Rotating announcement bar",
           "settings": {
-            "message_1": "<p><strong>Black Friday</strong> est là&nbsp;! Achetez-en 3, la 4e <strong>OFFERTE</strong></p>",
+            "message_1": "<p>NOËL est là&nbsp;! Achetez-en 3, la 4e <strong>OFFERTE</strong></p>",
             "promo_title": "",
             "promo_subtitle": "",
             "countdown_end": "",

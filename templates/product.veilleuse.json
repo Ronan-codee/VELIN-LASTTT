@@ -12,10 +12,10 @@
     "main": {
       "type": "vnl-pdp",
       "blocks": {
-        "clip_1": {
+        "clip_2": {
           "type": "clip",
           "settings": {
-            "video": "shopify://files/videos/chambre_CH5_v2.mp4"
+            "video": "shopify://files/videos/douche_dos_velin_droit.mp4"
           }
         },
         "clip_WiT94F": {
@@ -24,16 +24,16 @@
             "video": "shopify://files/videos/rouge_R3_v2.mp4"
           }
         },
-        "clip_2": {
-          "type": "clip",
-          "settings": {
-            "video": "shopify://files/videos/violet_chambre-cocon_site_v1.mp4"
-          }
-        },
         "clip_3": {
           "type": "clip",
           "settings": {
             "video": "shopify://files/videos/bleu_douche-aquarium_site_v1.mp4"
+          }
+        },
+        "clip_1": {
+          "type": "clip",
+          "settings": {
+            "video": "shopify://files/videos/chambre_CH5_v2.mp4"
           }
         },
         "info_2": {
@@ -75,10 +75,10 @@
         }
       },
       "block_order": [
-        "clip_1",
-        "clip_WiT94F",
         "clip_2",
+        "clip_WiT94F",
         "clip_3",
+        "clip_1",
         "info_2",
         "info_3",
         "info_4",

@@ -98,6 +98,11 @@
   #vnl-{{ section.id }} .stock{margin-top:8px;font-size:13px;font-weight:700;color:var(--sale)}
   #vnl-{{ section.id }} .sold{display:flex;justify-content:center;margin:14px 0 0}
   #vnl-{{ section.id }} .sold span{padding:4px 14px;border-radius:999px;background:var(--bg2);font-size:13px;font-weight:700}
+  #vnl-{{ section.id }} .incl{margin-top:14px;padding:12px 16px;border:1px dashed var(--line);border-radius:var(--r)}
+  #vnl-{{ section.id }} .incl b{display:block;margin-bottom:8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brown)}
+  #vnl-{{ section.id }} .incl ul{display:grid;gap:6px}
+  #vnl-{{ section.id }} .incl li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.35}
+  #vnl-{{ section.id }} .incl svg{flex:none;margin-top:1px;color:var(--brown)}
   #vnl-{{ section.id }} .cta{margin-top:14px}
   #vnl-{{ section.id }} .err{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sale)}
   #vnl-{{ section.id }} .secure{margin-top:12px;text-align:center;font-size:13px;color:var(--muted)}
@@ -130,7 +135,7 @@
   #vnl-{{ section.id }} .acc details[open] summary::after{content:"−"}
   #vnl-{{ section.id }} .acc .txt{padding:0 0 18px;font-size:15px}
   #vnl-{{ section.id }} .acc .txt ul{list-style:disc;padding-left:20px}
-  #vnl-{{ section.id }} .acc .txt p+p{margin-top:10px}
+  #vnl-{{ section.id }} .acc .txt p+p,#vnl-{{ section.id }} .acc .txt ul+p{margin-top:10px}
 
   #vnl-{{ section.id }} .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(16px,calc((100vw - 1310px)/2 + 40px));background:var(--bg);box-shadow:0 -4px 18px rgba(38,13,4,.12);transform:translateY(110%);transition:transform .25s}
   #vnl-{{ section.id }} .sticky.show{transform:none}
@@ -283,6 +288,16 @@
     <p class="stock" data-stock hidden>Ce pack est épuisé pour le moment.</p>
 
     {%- if s.sold_line != blank -%}<p class="sold"><span>{{ s.sold_line }}</span></p>{%- endif -%}
+    {%- if s.incl_1 != blank or s.incl_2 != blank or s.incl_3 != blank -%}
+    <div class="incl">
+      {%- if s.incl_title != blank -%}<b>{{ s.incl_title }}</b>{%- endif -%}
+      <ul>
+        {%- if s.incl_1 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_1 }}</li>{%- endif -%}
+        {%- if s.incl_2 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_2 }}</li>{%- endif -%}
+        {%- if s.incl_3 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_3 }}</li>{%- endif -%}
+      </ul>
+    </div>
+    {%- endif -%}
     <div class="cta">
       <button type="button" class="vnl-btn" data-atc>Ajouter au panier · <span data-atc-price>{{ default_label }}</span></button>
     </div>
@@ -530,6 +545,11 @@
     { "type": "product", "id": "upsell_product", "label": "Produit en option (vide = masqué)", "info": "Ajouté en autant d'exemplaires que de veilleuses du pack, au prix du produit." },
     { "type": "text", "id": "upsell_text", "label": "Texte de l'option", "default": "+ Coffret cadeau" },
     { "type": "header", "content": "Sous le bouton" },
+    { "type": "header", "content": "Dans la boîte, au-dessus du bouton (3 lignes, vide = masquée)" },
+    { "type": "text", "id": "incl_title", "label": "Titre", "default": "Inclus avec chaque veilleuse" },
+    { "type": "text", "id": "incl_1", "label": "Ligne 1", "default": "Câble de charge USB-C inclus" },
+    { "type": "text", "id": "incl_2", "label": "Ligne 2", "default": "Télécommande et sa pile incluses" },
+    { "type": "text", "id": "incl_3", "label": "Ligne 3", "default": "Batterie rechargeable intégrée, aucune pile à acheter" },
     { "type": "text", "id": "secure_line", "label": "Ligne sous le bouton (vide = masquée)", "default": "Livraison offerte · 30 jours pour l'essayer · Garantie 2 ans" },
     { "type": "header", "content": "Frise de livraison (sous le bouton)" },
     { "type": "checkbox", "id": "track_on", "label": "Afficher la frise", "default": true },

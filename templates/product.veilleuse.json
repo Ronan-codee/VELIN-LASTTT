@@ -50,6 +50,13 @@
             "text": "<ul><li>18 couleurs, fixes, animées ou en dégradé</li><li>Mode rythmé : la lumière suit votre musique en Bluetooth</li><li>Enceinte Bluetooth 360°</li><li>Bruit blanc, rose, marron et marron profond intégrés</li><li>Minuteur d'arrêt : 30, 60 ou 120 minutes</li><li>Télécommande et commande tactile</li><li>Luminosité et volume réglables</li><li>Mode rouge, le plus doux pour la nuit</li><li>Sans fil, utilisable pendant la charge</li><li>Supporte la vapeur d'une salle de bain (à tenir à l'écart des projections d'eau)</li></ul>"
           }
         },
+        "info_box": {
+          "type": "info",
+          "settings": {
+            "title": "Dans la boîte",
+            "text": "<ul><li>1 veilleuse Velin</li><li>1 câble de charge USB-C</li><li>1 télécommande, pile incluse</li></ul><p>La batterie lithium-ion est intégrée à la veilleuse : aucune pile à acheter pour la lampe. Pour la charger, branchez le câble sur un adaptateur USB 5 V 2 A (non fourni).</p>"
+          }
+        },
         "info_4": {
           "type": "info",
           "settings": {
@@ -81,6 +88,7 @@
         "clip_1",
         "info_2",
         "info_3",
+        "info_box",
         "info_4",
         "info_5",
         "review_1"
@@ -120,6 +128,10 @@
         "pack3_badge": "1 offerte",
         "upsell_product": "",
         "upsell_text": "+ Coffret cadeau",
+        "incl_title": "Inclus avec chaque veilleuse",
+        "incl_1": "Câble de charge USB-C inclus",
+        "incl_2": "Télécommande et sa pile incluses",
+        "incl_3": "Batterie rechargeable intégrée, aucune pile à acheter",
         "secure_line": "Livraison offerte · 30 jours pour l'essayer · Garantie 2 ans",
         "track_on": true,
         "track_1": "Commande validée",

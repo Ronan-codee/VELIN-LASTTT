@@ -289,13 +289,14 @@
     <p class="stock" data-stock hidden>Ce pack est épuisé pour le moment.</p>
 
     {%- if s.sold_line != blank -%}<p class="sold"><span>{{ s.sold_line }}</span></p>{%- endif -%}
-    {%- if s.incl_1 != blank or s.incl_2 != blank or s.incl_3 != blank -%}
+    {%- if s.incl_1 != blank or s.incl_2 != blank or s.incl_3 != blank or s.incl_4 != blank -%}
     <div class="incl">
       {%- if s.incl_title != blank -%}<b>{{ s.incl_title }}</b>{%- endif -%}
       <ul>
         {%- if s.incl_1 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_1 }}</li>{%- endif -%}
         {%- if s.incl_2 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_2 }}</li>{%- endif -%}
         {%- if s.incl_3 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_3 }}</li>{%- endif -%}
+        {%- if s.incl_4 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_4 }}</li>{%- endif -%}
       </ul>
     </div>
     {%- endif -%}
@@ -547,11 +548,12 @@
     { "type": "product", "id": "upsell_product", "label": "Produit en option (vide = masqué)", "info": "Ajouté en autant d'exemplaires que de veilleuses du pack, au prix du produit." },
     { "type": "text", "id": "upsell_text", "label": "Texte de l'option", "default": "+ Coffret cadeau" },
     { "type": "header", "content": "Sous le bouton" },
-    { "type": "header", "content": "Dans la boîte, au-dessus du bouton (3 lignes, vide = masquée)" },
+    { "type": "header", "content": "Dans la boîte, au-dessus du bouton (4 lignes, vide = masquée)" },
     { "type": "text", "id": "incl_title", "label": "Titre", "default": "Inclus avec chaque veilleuse" },
     { "type": "text", "id": "incl_1", "label": "Ligne 1", "default": "Câble de charge USB-C inclus" },
-    { "type": "text", "id": "incl_2", "label": "Ligne 2", "default": "Télécommande et sa pile incluses" },
-    { "type": "text", "id": "incl_3", "label": "Ligne 3", "default": "Batterie rechargeable intégrée, aucune pile à acheter" },
+    { "type": "text", "id": "incl_2", "label": "Ligne 2", "default": "Cloche à poser sur la veilleuse pour changer la lumière" },
+    { "type": "text", "id": "incl_3", "label": "Ligne 3", "default": "Télécommande et sa pile incluses" },
+    { "type": "text", "id": "incl_4", "label": "Ligne 4", "default": "Batterie rechargeable intégrée, aucune pile à acheter" },
     { "type": "text", "id": "secure_line", "label": "Ligne sous le bouton (vide = masquée)", "default": "Livraison offerte · 30 jours pour l'essayer · Garantie 2 ans" },
     { "type": "header", "content": "Frise de livraison (sous le bouton)" },
     { "type": "checkbox", "id": "track_on", "label": "Afficher la frise", "default": true },

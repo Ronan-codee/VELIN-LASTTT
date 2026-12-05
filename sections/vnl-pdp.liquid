@@ -252,6 +252,7 @@
     {%- assign stock_n = v.inventory_quantity -%}
     {%- assign tracked = false -%}{%- if v.inventory_management == 'shopify' and v.inventory_policy != 'continue' -%}{%- assign tracked = true -%}{%- endif -%}
     {%- assign default_label = '' -%}
+    {%- assign default_n = s.default_pack | default: 2 | plus: 0 -%}
     <div class="packs" role="radiogroup" aria-label="{{ s.packs_title | escape }}" data-packs>
       {%- for n in (1..3) -%}
         {%- assign real_qty = n -%}{%- if n == 3 -%}{%- assign real_qty = 4 -%}{%- endif -%}
@@ -266,7 +267,7 @@
           {%- when 2 -%}{%- assign p_name = s.pack2_name -%}{%- assign p_sub = s.pack2_sub -%}{%- assign p_badge = s.pack2_badge -%}
           {%- when 3 -%}{%- assign p_name = s.pack3_name -%}{%- assign p_sub = s.pack3_sub -%}{%- assign p_badge = s.pack3_badge -%}
         {%- endcase -%}
-        {%- assign is_def = false -%}{%- if n == 2 -%}{%- assign is_def = true -%}{%- assign default_label = tot | money_without_trailing_zeros -%}{%- endif -%}
+        {%- assign is_def = false -%}{%- if n == default_n -%}{%- assign is_def = true -%}{%- assign default_label = tot | money_without_trailing_zeros -%}{%- endif -%}
         <div class="pack{% if is_def %} is-active{% endif %}" role="radio" aria-checked="{{ is_def }}" tabindex="{% if is_def %}0{% else %}-1{% endif %}" data-n="{{ n }}" data-variant="{{ v.id }}" data-lines="{{ real_qty }}" data-avail="{{ pack_ok }}"{% if tracked %} data-qty="{{ stock_n }}"{% endif %} data-label="{{ tot | money_without_trailing_zeros | escape }}"{% if up != blank and up_v.available %} data-label-up="{{ up_v.price | times: n | plus: tot | money_without_trailing_zeros | escape }}"{% endif %} aria-label="{{ p_name | escape }}, {{ real_qty }} {{ s.unit_plural | escape }}, {{ tot | money_without_trailing_zeros | escape }}">
           {%- if p_badge != blank -%}<span class="badge">{{ p_badge }}</span>{%- endif -%}
           <span class="radio" aria-hidden="true"></span>
@@ -288,13 +289,14 @@
     <p class="stock" data-stock hidden>Ce pack est épuisé pour le moment.</p>
 
     {%- if s.sold_line != blank -%}<p class="sold"><span>{{ s.sold_line }}</span></p>{%- endif -%}
-    {%- if s.incl_1 != blank or s.incl_2 != blank or s.incl_3 != blank -%}
+    {%- if s.incl_1 != blank or s.incl_2 != blank or s.incl_3 != blank or s.incl_4 != blank -%}
     <div class="incl">
       {%- if s.incl_title != blank -%}<b>{{ s.incl_title }}</b>{%- endif -%}
       <ul>
         {%- if s.incl_1 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_1 }}</li>{%- endif -%}
         {%- if s.incl_2 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_2 }}</li>{%- endif -%}
         {%- if s.incl_3 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_3 }}</li>{%- endif -%}
+        {%- if s.incl_4 != blank -%}<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ s.incl_4 }}</li>{%- endif -%}
       </ul>
     </div>
     {%- endif -%}
@@ -342,7 +344,7 @@
 
 <div class="sticky" data-sticky>
   <div class="who">{%- if product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 100 }}" alt="" width="46" height="46" loading="lazy">{%- endif -%}<div><b>{{ s.title | default: product.title }}</b>
-    <select data-sticky-pack aria-label="Choisir le pack">{%- for n in (1..3) -%}<option value="{{ n }}"{% if n == 2 %} selected{% endif %}>{{ n }} {% if n > 1 %}{{ s.unit_plural }}{% else %}{{ s.unit_singular }}{% endif %}{% if n == 3 %} + 1 offerte{% endif %}</option>{%- endfor -%}</select></div></div>
+    <select data-sticky-pack aria-label="Choisir le pack">{%- for n in (1..3) -%}<option value="{{ n }}"{% if n == default_n %} selected{% endif %}>{{ n }} {% if n > 1 %}{{ s.unit_plural }}{% else %}{{ s.unit_singular }}{% endif %}{% if n == 3 %} + 1 offerte{% endif %}</option>{%- endfor -%}</select></div></div>
   <button type="button" class="vnl-btn" data-atc-sticky>Ajouter au panier · <span data-sticky-price>{{ default_label }}</span></button>
 </div>
 
@@ -525,6 +527,7 @@
     { "type": "text", "id": "perk_2", "label": "Ligne flèche retour", "default": "30 jours pour l'essayer, satisfait ou remboursé" },
     { "type": "text", "id": "perk_3", "label": "Ligne camion", "default": "Expédiée sous 24 h, livrée en 2 à 4 jours ouvrés" },
     { "type": "header", "content": "Packs", "info": "Les prix viennent des variantes « Pack » du produit (1 veilleuse, 2 veilleuses, 3 veilleuses)." },
+    { "type": "select", "id": "default_pack", "label": "Pack présélectionné", "default": "2", "options": [ { "value": "1", "label": "1 veilleuse" }, { "value": "2", "label": "2 veilleuses" }, { "value": "3", "label": "3 + 1 offerte" } ], "info": "À choisir parmi les packs en stock : un pack épuisé présélectionné affiche « Ce pack est épuisé »." },
     { "type": "text", "id": "packs_title", "label": "Titre des packs", "default": "Choisissez votre lumière" },
     { "type": "text", "id": "unit_singular", "label": "Unité (singulier)", "default": "veilleuse" },
     { "type": "text", "id": "unit_plural", "label": "Unité (pluriel)", "default": "veilleuses" },
@@ -545,11 +548,12 @@
     { "type": "product", "id": "upsell_product", "label": "Produit en option (vide = masqué)", "info": "Ajouté en autant d'exemplaires que de veilleuses du pack, au prix du produit." },
     { "type": "text", "id": "upsell_text", "label": "Texte de l'option", "default": "+ Coffret cadeau" },
     { "type": "header", "content": "Sous le bouton" },
-    { "type": "header", "content": "Dans la boîte, au-dessus du bouton (3 lignes, vide = masquée)" },
+    { "type": "header", "content": "Dans la boîte, au-dessus du bouton (4 lignes, vide = masquée)" },
     { "type": "text", "id": "incl_title", "label": "Titre", "default": "Inclus avec chaque veilleuse" },
     { "type": "text", "id": "incl_1", "label": "Ligne 1", "default": "Câble de charge USB-C inclus" },
-    { "type": "text", "id": "incl_2", "label": "Ligne 2", "default": "Télécommande et sa pile incluses" },
-    { "type": "text", "id": "incl_3", "label": "Ligne 3", "default": "Batterie rechargeable intégrée, aucune pile à acheter" },
+    { "type": "text", "id": "incl_2", "label": "Ligne 2", "default": "Cloche à poser sur la veilleuse pour changer la lumière" },
+    { "type": "text", "id": "incl_3", "label": "Ligne 3", "default": "Télécommande et sa pile incluses" },
+    { "type": "text", "id": "incl_4", "label": "Ligne 4", "default": "Batterie rechargeable intégrée, aucune pile à acheter" },
     { "type": "text", "id": "secure_line", "label": "Ligne sous le bouton (vide = masquée)", "default": "Livraison offerte · 30 jours pour l'essayer · Garantie 2 ans" },
     { "type": "header", "content": "Frise de livraison (sous le bouton)" },
     { "type": "checkbox", "id": "track_on", "label": "Afficher la frise", "default": true },

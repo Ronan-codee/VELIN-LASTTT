@@ -54,7 +54,7 @@
           "type": "info",
           "settings": {
             "title": "Dans la boîte",
-            "text": "<ul><li>1 veilleuse Velin</li><li>1 câble de charge USB-C</li><li>1 télécommande, pile incluse</li></ul><p>La batterie lithium-ion est intégrée à la veilleuse : aucune pile à acheter pour la lampe. Pour la charger, branchez le câble sur un adaptateur USB 5 V 2 A (non fourni).</p>"
+            "text": "<ul><li>1 veilleuse Velin</li><li>1 câble de charge USB-C</li><li>1 cloche à poser sur la veilleuse pour changer la lumière</li><li>1 télécommande, pile incluse</li></ul><p>La batterie lithium-ion est intégrée à la veilleuse : aucune pile à acheter pour la lampe. Pour la charger, branchez le câble sur un adaptateur USB 5 V 2 A (non fourni).</p>"
           }
         },
         "info_4": {
@@ -111,6 +111,7 @@
         "perk_1": "",
         "perk_2": "",
         "perk_3": "",
+        "default_pack": "1",
         "packs_title": "Choisissez votre lumière",
         "unit_singular": "veilleuse",
         "unit_plural": "veilleuses",
@@ -130,8 +131,9 @@
         "upsell_text": "+ Coffret cadeau",
         "incl_title": "Inclus avec chaque veilleuse",
         "incl_1": "Câble de charge USB-C inclus",
-        "incl_2": "Télécommande et sa pile incluses",
-        "incl_3": "Batterie rechargeable intégrée, aucune pile à acheter",
+        "incl_2": "Cloche à poser sur la veilleuse pour changer la lumière",
+        "incl_3": "Télécommande et sa pile incluses",
+        "incl_4": "Batterie rechargeable intégrée, aucune pile à acheter",
         "secure_line": "Livraison offerte · 30 jours pour l'essayer · Garantie 2 ans",
         "track_on": true,
         "track_1": "Commande validée",

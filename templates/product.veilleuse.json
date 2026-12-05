@@ -111,6 +111,7 @@
         "perk_1": "",
         "perk_2": "",
         "perk_3": "",
+        "default_pack": "1",
         "packs_title": "Choisissez votre lumière",
         "unit_singular": "veilleuse",
         "unit_plural": "veilleuses",

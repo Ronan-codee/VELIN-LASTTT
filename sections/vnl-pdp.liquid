@@ -289,6 +289,10 @@
     <p class="stock" data-stock hidden>Ce pack est épuisé pour le moment.</p>
 
     {%- if s.sold_line != blank -%}<p class="sold"><span>{{ s.sold_line }}</span></p>{%- endif -%}
+    <div class="cta">
+      <button type="button" class="vnl-btn" data-atc>Ajouter au panier · <span data-atc-price>{{ default_label }}</span></button>
+    </div>
+    {%- if s.secure_line != blank -%}<p class="secure">{{ s.secure_line }}</p>{%- endif -%}
     {%- if s.incl_1 != blank or s.incl_2 != blank or s.incl_3 != blank or s.incl_4 != blank -%}
     <div class="incl">
       {%- if s.incl_title != blank -%}<b>{{ s.incl_title }}</b>{%- endif -%}
@@ -300,10 +304,6 @@
       </ul>
     </div>
     {%- endif -%}
-    <div class="cta">
-      <button type="button" class="vnl-btn" data-atc>Ajouter au panier · <span data-atc-price>{{ default_label }}</span></button>
-    </div>
-    {%- if s.secure_line != blank -%}<p class="secure">{{ s.secure_line }}</p>{%- endif -%}
     {%- if s.track_on -%}
     <ol class="track" aria-label="Délais de livraison" data-track data-ship="{{ s.track_ship }}" data-deliver="{{ s.track_deliver }}">
       <li><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><b>{{ s.track_1 }}</b><span data-track-date="0">Aujourd'hui</span></li>

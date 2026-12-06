@@ -1319,3 +1319,20 @@ button.site-header__action {
     margin-top: -20px !important;
   }
 }
+
+/* Page « Suivre votre commande » (app 17TRACK) : bouton SUIVRE aux couleurs du site.
+   L'app pose la couleur en style en ligne, d'où le !important.
+   Si la couleur du bouton est un jour changée dans l'app, cette règle reste le dernier mot. */
+.yq-app .ant-btn[style*="background-color"]:not(:disabled) {
+  background-color: #8C4404 !important;
+  border-color: #8C4404 !important;
+  color: #fff !important;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.yq-app .ant-btn[style*="background-color"]:not(:disabled):hover,
+.yq-app .ant-btn[style*="background-color"]:not(:disabled):focus-visible {
+  background-color: #000 !important;
+  border-color: #000 !important;
+  color: #fff !important;
+}
